@@ -1,0 +1,131 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Fakebook — Connect with friends</title>
+	<style>
+		:root{--blue:#1877f2;--bg:#f0f2f5;--card:#fff}
+		*{box-sizing:border-box}
+		body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:var(--bg);color:#050505}
+		header{background:linear-gradient(90deg, rgba(24,119,242,1) 0%, rgba(13,88,165,1) 100%);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:12px}
+		.logo{width:44px;height:44px;border-radius:6px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700}
+		.signin-inline{display:none}
+		main{max-width:1100px;margin:40px auto;display:flex;gap:28px;padding:0 20px;align-items:flex-start}
+		.hero{flex:1;background:transparent}
+		.hero h1{font-size:48px;margin:0 0 12px;color:var(--blue)}
+		.hero p{font-size:20px;margin:0 0 20px;color:#333}
+		.cta{display:flex;gap:12px}
+		.cta button{background:var(--blue);color:#fff;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+		.card{width:360px;background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+		form .field{display:flex;flex-direction:column;margin-bottom:12px}
+		label{font-size:13px;margin-bottom:6px;color:#333}
+		input[type="text"],input[type="email"],input[type="password"]{padding:10px;border:1px solid #dcdfe6;border-radius:6px;font-size:14px}
+		.row{display:flex;gap:10px}
+		.signup-cta{display:block;width:100%;background:#42b72a;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:700;cursor:pointer}
+		.muted{font-size:13px;color:#606770}
+		footer{max-width:1100px;margin:26px auto;color:#606770;padding:0 20px}
+
+		/* Responsive */
+		@media(min-width:900px){
+			.signin-inline{display:block}
+			header{padding:18px 40px}
+		}
+		@media(max-width:899px){
+			main{flex-direction:column;align-items:center}
+			.card{width:100%;max-width:420px}
+			.hero h1{font-size:36px;text-align:center}
+			.hero p{text-align:center}
+			.cta{justify-content:center}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="brand">
+			<div class="logo" aria-hidden="true">F</div>
+			<div>
+				<strong>Fakebook</strong>
+				<div style="font-size:12px;opacity:0.9">Connect with friends</div>
+			</div>
+		</div>
+		<div class="signin-inline" aria-hidden="false">
+			<form style="display:flex;gap:8px;align-items:center" aria-label="Top sign in">
+				<input type="email" placeholder="Email" style="padding:8px;border-radius:6px;border:0"/>
+				<input type="password" placeholder="Password" style="padding:8px;border-radius:6px;border:0"/>
+				<button style="background:#fff;border-radius:6px;padding:8px 12px;border:0;font-weight:600;cursor:pointer">Sign In</button>
+			</form>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero">
+			<h1>See what friends are up to.</h1>
+			<p>Share updates, photos and more. Fakebook helps you stay connected to the people that matter.</p>
+			<div class="cta">
+				<button onclick="document.getElementById('signup-name').focus()">Create New Account</button>
+				<a href="#" style="align-self:center;text-decoration:none;color:var(--blue);font-weight:600;padding:12px 0">Learn more</a>
+			</div>
+		</section>
+
+		<aside>
+			<div class="card" role="region" aria-label="Sign in">
+				<form>
+					<div class="field">
+						<label for="email">Email</label>
+						<input id="email" type="email" required placeholder="you@example.com" />
+					</div>
+					<div class="field">
+						<label for="password">Password</label>
+						<input id="password" type="password" required placeholder="Password" />
+					</div>
+					<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px">
+						<button type="submit" style="background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700">Sign In</button>
+						<a href="#" class="muted" style="text-decoration:none">Forgotten password?</a>
+					</div>
+				</form>
+			</div>
+
+			<div style="height:18px"></div>
+
+			<div class="card" role="region" aria-label="Create account">
+				<form>
+					<div style="font-weight:700;font-size:18px;margin-bottom:10px">Create a new account</div>
+					<div class="row">
+						<div class="field" style="flex:1">
+							<label for="first">First name</label>
+							<input id="first" type="text" placeholder="First" />
+						</div>
+						<div class="field" style="flex:1">
+							<label for="last">Last name</label>
+							<input id="last" type="text" placeholder="Last" />
+						</div>
+					</div>
+					<div class="field">
+						<label for="signup-email">Email</label>
+						<input id="signup-email" type="email" placeholder="Email address" />
+					</div>
+					<div class="field">
+						<label for="signup-password">New password</label>
+						<input id="signup-password" type="password" placeholder="New password" />
+					</div>
+					<button class="signup-cta" type="button">Sign Up</button>
+					<div style="margin-top:10px" class="muted">By clicking Sign Up, you agree to our Terms and acknowledge our Privacy Policy.</div>
+				</form>
+			</div>
+		</aside>
+	</main>
+
+	<footer>
+		<div style="display:flex;gap:12px;flex-wrap:wrap">
+			<a href="#" class="muted">Privacy</a>
+			<a href="#" class="muted">Terms</a>
+			<a href="#" class="muted">Help</a>
+			<span class="muted">© Fakebook</span>
+		</div>
+	</footer>
+
+</body>
+</html>
